@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomcat Setup Guide — Experiment 7</title>
+    <link rel="stylesheet" href="css/guide-style.css">
+</head>
+<body>
+    <header>
+        <h1>Apache Tomcat Setup Guide</h1>
+        <p>Experiment 7: Server Configuration & Static Deployment</p>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="#step1" class="active">1. Prerequisites</a></li>
+                <li><a href="#step2">2. Download Tomcat</a></li>
+                <li><a href="#step3">3. Configure Port</a></li>
+                <li><a href="#step4">4. Deploy App</a></li>
+                <li><a href="#step5">5. Verify Setup</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <section id="step1" class="step-card">
+                <div class="badge">1</div>
+                <h2>Prerequisites</h2>
+                <p>Ensure you have Java JDK installed and the environment variables set correctly.</p>
+                <div class="code-block">
+                    <pre>java -version</pre>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <p>Verify <code>JAVA_HOME</code> points to your JDK directory.</p>
+            </section>
+
+            <section id="step2" class="step-card">
+                <div class="badge">2</div>
+                <h2>Download & Extract Tomcat</h2>
+                <p>Download Apache Tomcat 9 from the official website and extract it to a known directory.</p>
+                <ul>
+                    <li>Recommended path: <code>C:\tomcat9</code></li>
+                    <li>Set <code>CATALINA_HOME</code> variable to this path.</li>
+                </ul>
+            </section>
+
+            <section id="step3" class="step-card">
+                <div class="badge">3</div>
+                <h2>Configure Port 8080</h2>
+                <p>Modify the <code>server.xml</code> file to ensure Tomcat is listening on port 8080.</p>
+                <div class="code-block">
+                    <pre>&lt;Connector port="8080" protocol="HTTP/1.1" ... /&gt;</pre>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <p>Location: <code>conf/server.xml</code></p>
+            </section>
+
+            <section id="step4" class="step-card">
+                <div class="badge">4</div>
+                <h2>Deploy the 'rama' App</h2>
+                <p>Copy the bookstore files into the Tomcat <code>webapps</code> directory.</p>
+                <ol>
+                    <li>Create folder: <code>webapps/rama/</code></li>
+                    <li>Copy all files from <code>EXP7_Tomcat_Deployment/books/</code> to this folder.</li>
+                </ol>
+            </section>
+
+            <section id="step5" class="step-card">
+                <div class="badge">5</div>
+                <h2>Verify & Start</h2>
+                <p>Run the startup script and check the URL in your browser.</p>
+                <div class="code-block">
+                    <pre>bin/startup.bat</pre>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <div class="action-row">
+                    <a href="http://localhost:8080/rama/books.html" target="_blank" class="btn-check">Check Port 8080</a>
+                    <a href="verify.html" class="btn-verify">Go to Verification Page</a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>EXP7: Tomcat Deployment Documentation | 2024</p>
+    </footer>
+
+    <script src="js/guide.js"></script>
+</body>
+</html>

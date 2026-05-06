@@ -1,0 +1,9 @@
+table { border-collapse: collapse; width: 100%; font-family: sans-serif; }
+th, td { border: 1px solid black; padding: 8px; text-align: left; }
+th { background: grey; color: white; }
+.t { color: green; }
+.a { color: blue; font-weight: bold; }
+.i { color: purple; }
+.p { color: orange; }
+.e { color: teal; }
+.pr { color: red; font-weight: bold; }

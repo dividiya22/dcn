@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background-color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 350px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        input { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;}
+        button { width: 100%; padding: 10px; background-color: #4f46e5; color: white; border: none; border-radius: 4px; margin-top: 15px; cursor: pointer; font-weight: bold;}
+        .error { color: red; font-size: 12px; display: block; height: 14px; margin-top: 2px;}
+        p { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2 style="text-align: center; margin-top: 0;">Register Form</h2>
+        <form onsubmit="return validateRegister(event)">
+            <div class="grid">
+                <div>
+                    First Name:
+                    <input type="text" id="fname"> 
+                    <span id="fname-err" class="error"></span>
+                </div>
+                <div>
+                    Last Name:
+                    <input type="text" id="lname"> 
+                    <span id="lname-err" class="error"></span>
+                </div>
+            </div>
+            <p>
+                Email:
+                <input type="text" id="email"> 
+                <span id="email-err" class="error"></span>
+            </p>
+            <p>
+                Password:
+                <input type="password" id="password"> 
+                <span id="pass-err" class="error"></span>
+            </p>
+            <button type="submit">Register</button>
+            <p style="text-align: center; margin-top: 20px;"><a href="index.html" style="color: #4f46e5; text-decoration: none;">Back</a></p>
+        </form>
+    </div>
+
+    <script>
+        function validateRegister(e) {
+            e.preventDefault();
+            let valid = true;
+            let fname = document.getElementById('fname').value;
+            let lname = document.getElementById('lname').value;
+            let email = document.getElementById('email').value;
+            let pass = document.getElementById('password').value;
+            
+            document.getElementById('fname-err').innerText = "";
+            document.getElementById('lname-err').innerText = "";
+            document.getElementById('email-err').innerText = "";
+            document.getElementById('pass-err').innerText = "";
+
+            if (fname.length < 3) {
+                document.getElementById('fname-err').innerText = "Min 3 chars";
+                valid = false;
+            }
+            if (lname.length < 3) {
+                document.getElementById('lname-err').innerText = "Min 3 chars";
+                valid = false;
+            }
+            if (!email.includes("@")) {
+                document.getElementById('email-err').innerText = "Must include @";
+                valid = false;
+            }
+            if (pass.length < 6) {
+                document.getElementById('pass-err').innerText = "Min 6 chars";
+                valid = false;
+            }
+
+            if (valid) {
+                alert("Success!");
+                window.location.href = "login.html";
+            }
+        }
+    </script>
+</body>
+</html>

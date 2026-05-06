@@ -1,0 +1,23 @@
+1. Develop static pages (using only HTML) of an online Book store. The pages should resemble: www.amazon.com.
+2.The website should consist of the following pages: Home page, Registration and user Login, User profile page, Books Catalog, Shopping Cart, Payment By credit card, Order Confirmation.
+3.Create a website of your class timetable with different CSS layout.
+4.Validate the registration, user login, user profile, and payment by credit card pages using JavaScript.
+5.Write  an XML file which will display the Book information which includes the following:
+    1)Title of the book
+    2)Author name
+    3)ISBN number
+    4)Publisher name
+    5)Edition
+    6)Price
+    5 file.Display the XML file as follows. The contents should be displayed in a table. The header of the table should be in color GREY. And the Author names column should be displayed in one color and should be capitalized and in bold. Use your own colors for remaining columns. Use XML schemas XSL and CSS for the above purpose.
+6.Write programs in Java to create three-tier applications using JSP and Databases for conducting on-line examination for displaying student mark list. Assume that student information is available in database which has been stored in a database server.
+7.Install TOMCAT web server. While installation assign port number 8080. Make sure that these ports are available i.e. no other process is using this port.
+Access the above developed static web pages for books web site, using these servers by putting the web pages developed in week-1 and week-2 in the document root. Access the pages by using the urls: http://localhost:8080/rama/books.html.
+8.User Authentication: Assume four users user1, user2, user3, user4 having passwords pwd1, pwd2, pwd3, pwd4 respectively. Write a servelet for doing the following:
+          a) Create a Cookie and add these four user id’s and passwords to this Cookie.
+          b) Read the user id and passwords entered in the Login form and authenticate
+            with the values (user id and Passwords) available in the cookies. If he is a valid 
+            user (i.e., username and password match) you should welcome him by name                        
+            (user-name) else you should  display "You are not an authenticated user." 
+9.Write a java program/Servlet/JSP to connect to that database and extract data from the tables and display them. Experiment with various SQL queries. Insert the details of the users who register with web site, whenever a new user clicks the submit button in the registration page. 
+10.Write a JSP which does the following job: Insert the details of 3 or 4 users who register with the web site by using registration form. Authenticate the user when he submits the login form using the user name and password from the database.

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deployment Verification — EXP7</title>
+    <link rel="stylesheet" href="css/guide-style.css">
+    <style>
+        .verify-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: #1e293b;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .verify-table th, .verify-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+        .verify-table th {
+            background: #334155;
+            color: #3b82f6;
+        }
+        .status-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            background-color: #64748b;
+        }
+        .status-dot.success { background-color: #22c55e; }
+        .status-dot.error { background-color: #ef4444; }
+        
+        .overall-status {
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+        }
+        .overall-status.pending { background: #334155; }
+        .overall-status.pass { background: #065f46; color: #34d399; }
+        .overall-status.fail { background: #7f1d1d; color: #fca5a5; }
+
+        .btn-run {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .btn-run:hover { background: #2563eb; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Deployment Verification</h1>
+        <p>Interactive checklist to confirm Tomcat is serving the bookstore app.</p>
+    </header>
+
+    <div class="container" style="display: block; max-width: 800px;">
+        <div style="text-align: right;">
+            <button id="run-checks" class="btn-run">Run Checks</button>
+        </div>
+
+        <table class="verify-table">
+            <thead>
+                <tr>
+                    <th>Verification Step</th>
+                    <th>Expected Result</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="verify-body">
+                <tr data-check="server">
+                    <td>Tomcat Server Running</td>
+                    <td>Port 8080 reachable</td>
+                    <td><span class="status-dot"></span> <span class="status-text">Pending</span></td>
+                </tr>
+                <tr data-check="app">
+                    <td>Bookstore App Access</td>
+                    <td>/rama/books.html found</td>
+                    <td><span class="status-dot"></span> <span class="status-text">Pending</span></td>
+                </tr>
+                <tr data-check="css">
+                    <td>CSS Resource Load</td>
+                    <td>style.css reachable</td>
+                    <td><span class="status-dot"></span> <span class="status-text">Pending</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div id="overall-badge" class="overall-status pending">
+            Status: Awaiting Verification
+        </div>
+
+        <section class="step-card" style="margin-top: 3rem;">
+            <h3>Troubleshooting</h3>
+            <ul>
+                <li>Ensure <code>bin/startup.bat</code> was executed.</li>
+                <li>Check if another process is using port 8080.</li>
+                <li>Verify the folder name in <code>webapps</code> is exactly <code>rama</code>.</li>
+            </ul>
+            <p><small>Note: If checks fail due to CORS, please run this page directly from the Tomcat server.</small></p>
+        </section>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="setup-guide.html" style="color: var(--accent-blue); text-decoration: none;">&larr; Back to Setup Guide</a>
+        </div>
+    </div>
+
+    <script src="js/verify.js"></script>
+</body>
+</html>

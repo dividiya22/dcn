@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background-color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 350px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        input { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;}
+        button { width: 100%; padding: 10px; background-color: #4f46e5; color: white; border: none; border-radius: 4px; margin-top: 15px; cursor: pointer; font-weight: bold;}
+        .error { color: red; font-size: 12px; display: block; height: 14px; margin-top: 2px;}
+        p { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2 style="text-align: center; margin-top: 0;">Profile Form</h2>
+        <form onsubmit="return validateProfile(event)">
+            <p>
+                Address:
+                <input type="text" id="address"> 
+                <span id="address-err" class="error"></span>
+            </p>
+            <div class="grid">
+                <div>
+                    Mobile:
+                    <input type="text" id="mobile"> 
+                    <span id="mobile-err" class="error"></span>
+                </div>
+                <div>
+                    Pincode:
+                    <input type="text" id="pin"> 
+                    <span id="pin-err" class="error"></span>
+                </div>
+            </div>
+            <button type="submit">Save</button>
+            <p style="text-align: center; margin-top: 20px;"><a href="index.html" style="color: #4f46e5; text-decoration: none;">Back</a></p>
+        </form>
+    </div>
+
+    <script>
+        function validateProfile(e) {
+            e.preventDefault();
+            let valid = true;
+            let address = document.getElementById('address').value;
+            let mobile = document.getElementById('mobile').value;
+            let pin = document.getElementById('pin').value;
+            
+            document.getElementById('address-err').innerText = "";
+            document.getElementById('mobile-err').innerText = "";
+            document.getElementById('pin-err').innerText = "";
+
+            if (address === "") {
+                document.getElementById('address-err').innerText = "Required";
+                valid = false;
+            }
+            if (mobile.length !== 10 || isNaN(mobile)) {
+                document.getElementById('mobile-err').innerText = "10 numbers";
+                valid = false;
+            }
+            if (pin.length !== 6 || isNaN(pin)) {
+                document.getElementById('pin-err').innerText = "6 numbers";
+                valid = false;
+            }
+
+            if (valid) {
+                alert("Saved!");
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</body>
+</html>

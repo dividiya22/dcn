@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="books.xsl"?>
+<bookstore>
+  <book id="1"><title>Book A</title><author>Author A</author><isbn>111</isbn><publisher>Pub A</publisher><edition>1</edition><price currency="INR">100</price></book>
+  <book id="2"><title>Book B</title><author>Author B</author><isbn>222</isbn><publisher>Pub B</publisher><edition>1</edition><price currency="INR">200</price></book>
+  <book id="3"><title>Book C</title><author>Author C</author><isbn>333</isbn><publisher>Pub C</publisher><edition>1</edition><price currency="INR">300</price></book>
+  <book id="4"><title>Book D</title><author>Author D</author><isbn>444</isbn><publisher>Pub D</publisher><edition>1</edition><price currency="INR">400</price></book>
+  <book id="5"><title>Book E</title><author>Author E</author><isbn>555</isbn><publisher>Pub E</publisher><edition>1</edition><price currency="INR">500</price></book>
+  <book id="6"><title>Book F</title><author>Author F</author><isbn>666</isbn><publisher>Pub F</publisher><edition>1</edition><price currency="INR">600</price></book>
+  <book id="7"><title>Book G</title><author>Author G</author><isbn>777</isbn><publisher>Pub G</publisher><edition>1</edition><price currency="INR">700</price></book>
+</bookstore>

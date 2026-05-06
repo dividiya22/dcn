@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rama Books - Online Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="server-badge" class="server-badge">⚠ Not on Tomcat</div>
+
+    <header>
+        <h1>Online Book Store — Rama Books</h1>
+        <nav>
+            <a href="books.html">Home</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="cart.html">Cart</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Welcome to Rama Books</h2>
+            <p>Your one-stop destination for knowledge and inspiration.</p>
+        </section>
+
+        <section class="featured">
+            <h3>Featured Books</h3>
+            <div class="grid">
+                <div class="book-card">
+                    <div class="img-placeholder">Cover</div>
+                    <h4>The Great Gatsby</h4>
+                    <p>F. Scott Fitzgerald</p>
+                    <span class="price">INR 299</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="book-card">
+                    <div class="img-placeholder">Cover</div>
+                    <h4>To Kill a Mockingbird</h4>
+                    <p>Harper Lee</p>
+                    <span class="price">INR 349</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="book-card">
+                    <div class="img-placeholder">Cover</div>
+                    <h4>1984</h4>
+                    <p>George Orwell</p>
+                    <span class="price">INR 199</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="book-card">
+                    <div class="img-placeholder">Cover</div>
+                    <h4>The Alchemist</h4>
+                    <p>Paulo Coelho</p>
+                    <span class="price">INR 249</span>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories">
+            <h3>Categories</h3>
+            <div class="cat-row">
+                <span>Fiction</span>
+                <span>Science</span>
+                <span>Textbooks</span>
+                <span>History</span>
+                <span>Biography</span>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Rama Books | Deployed on Apache Tomcat 9 — Port 8080</p>
+        <p id="server-time">Server Time: Loading...</p>
+        <p id="location-info" class="location-info">URL: Loading...</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
